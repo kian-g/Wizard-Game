@@ -12,9 +12,9 @@ void input_init(InputState *input) {
 }
 
 void input_update(InputState *input) {
-	// TODO: Make input more agnostic
-	// TODO: Don't calculate player movement from keyboard
-	// TODO: Add mouse input here
+	// TODO: Make input more agnostic (#25)
+	// TODO: Don't calculate player movement from keyboard (parent: #25) (#28)
+	// TODO: Add mouse input here (parent: #25) (#29)
 
 	if (!input) {
 		return;
