@@ -1,0 +1,78 @@
+#include "projectile_pool.h"
+#include "projectile.h"
+#include "util/ansi_colors.h"
+#include <stddef.h>
+
+void projectile_pool_initialize(ProjectilePool *pool) {
+	pool->free_head		   = 0;
+	pool->shoot_cooldown   = 0.1f;
+	pool->current_cooldown = 0.0f;
+	pool->can_shoot		   = true;
+
+	for (int i = 0; i < 100; i++) {
+		pool->items[i].is_active = false;
+		pool->items[i].speed	 = 80;
+		pool->items[i].next_free = (i + 1 < 100) ? (i + 1) : -1; // : INVALID_INDEX
+	}
+}
+
+void projectile_pool_update(ProjectilePool *projectile_pool, float dt) {
+	if (projectile_pool->current_cooldown > 0) {
+		projectile_pool->current_cooldown -= dt;
+	}
+
+	if (projectile_pool->current_cooldown <= 0) {
+		projectile_pool->current_cooldown = 0;
+		projectile_pool->can_shoot		  = true;
+	}
+
+	for (size_t i = 0; i < sizeof(projectile_pool->items) / sizeof(projectile_pool->items[0]);
+		 i++) {
+
+		Projectile *p = &projectile_pool->items[i];
+		if (!p->is_active) {
+			continue;
+		}
+
+		projectile_update(p, dt);
+
+		if (p->should_die) {
+			projectile_pool_despawn(projectile_pool, p);
+		}
+	}
+}
+
+Projectile *projectile_pool_spawn(ProjectilePool *pool, Vec2 position, Vec2 direction) {
+	if (pool->free_head == -1) {
+		LOG_WARN("Bullet pool is full");
+		return NULL;
+	}
+
+	pool->current_cooldown = pool->shoot_cooldown;
+	pool->can_shoot		   = false;
+
+	int			idx = pool->free_head;
+	Projectile *p	= &pool->items[idx];
+	pool->free_head = p->next_free;
+
+	p->position	  = position;
+	p->dir		  = direction;
+	p->is_active  = true;
+	p->should_die = false;
+	p->time_alive = 0.0f;
+	p->lifespan	  = 2.0f;
+
+	return p;
+}
+
+void projectile_pool_despawn(ProjectilePool *pool, Projectile *p) {
+	if (!p || !p->is_active) {
+		LOG_WARN("Attempted to despawn inactive or NULL projectile");
+		return;
+	}
+
+	p->is_active	= false;
+	int idx			= (int)(p - pool->items);
+	p->next_free	= pool->free_head;
+	pool->free_head = idx;
+}

@@ -1,0 +1,14 @@
+BasedOnStyle: LLVM
+IndentWidth: 4
+ContinuationIndentWidth: 4
+IndentCaseLabels: true
+TabWidth: 4
+UseTab: Always
+ColumnLimit: 100
+AllowShortFunctionsOnASingleLine: None
+
+AlignConsecutiveAssignments: Consecutive
+AlignConsecutiveDeclarations: Consecutive
+AlignTrailingComments: true
+AlignAfterOpenBracket: Align
+AlignOperands: Align
