@@ -1,4 +1,5 @@
 #include "player.h"
+#include "game_settings.h"
 #include "input.h"
 #include "projectile_pool.h"
 #include "util/ansi_colors.h"
@@ -9,8 +10,8 @@
 static SDL_Renderer *s_renderer;
 
 void player_init(Player *player, ProjectilePool *projectile_pool, Vec2 spawn_position,
-				 SDL_Renderer *renderer, char *texture_path) {
-	if (!player || !renderer || !texture_path || !projectile_pool) {
+				 SDL_Renderer *renderer) {
+	if (!player || !projectile_pool) {
 		LOG_ERR("Failed to initialize player");
 		return;
 	}
@@ -19,10 +20,10 @@ void player_init(Player *player, ProjectilePool *projectile_pool, Vec2 spawn_pos
 
 	player->velocity_vector = (Vec2){0.0f, 0.0f};
 	player->position		= spawn_position;
-	player->speed			= 75.0f;
+	player->speed			= PLAYER_SPEED;
 	player->projectile_pool = projectile_pool;
 
-	player->texture = IMG_LoadTexture(renderer, texture_path);
+	player->texture = IMG_LoadTexture(renderer, PLAYER_TEXTURE_PATH);
 
 	if (!player->texture) {
 		LOG_ERR("Player texture is NULL");

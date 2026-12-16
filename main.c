@@ -1,3 +1,4 @@
+#include "src/game_settings.h"
 #include "src/input.h"
 #include "src/player.h"
 #include "src/projectile.h"
@@ -6,7 +7,6 @@
 #include "src/tilemap.h"
 #include "src/util/ansi_colors.h"
 #include "src/util/vec2.h"
-
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 #include <stdbool.h>
@@ -28,7 +28,8 @@ int main() {
 
 	SDL_SetDefaultTextureScaleMode(renderer, SDL_SCALEMODE_PIXELART);
 
-	SDL_SetRenderLogicalPresentation(renderer, 320, 180, SDL_LOGICAL_PRESENTATION_LETTERBOX);
+	SDL_SetRenderLogicalPresentation(renderer, VIRTUAL_WIDTH, VIRTUAL_HEIGHT,
+									 SDL_LOGICAL_PRESENTATION_LETTERBOX);
 
 	if (!SDL_SetRenderVSync(renderer, 1)) {
 		LOG_WARN("VSync not enabled: %s", SDL_GetError());
@@ -41,7 +42,7 @@ int main() {
 	projectile_pool_initialize(&projectile_pool);
 
 	Player player;
-	player_init(&player, &projectile_pool, (Vec2){100.0f, 100.0f}, renderer, "./assets/player.png");
+	player_init(&player, &projectile_pool, (Vec2){100.0f, 100.0f}, renderer);
 
 	int pixelWidth;
 	int pixelHeight;
@@ -50,7 +51,7 @@ int main() {
 		return -1;
 	}
 	TileMap *backgroundTiles =
-		tilemap_create(pixelHeight / 16, pixelWidth / 16, renderer, "./assets/floor_tile.png");
+		tilemap_create(pixelHeight / TILE_HEIGHT, pixelWidth / TILE_WIDTH, renderer);
 
 	bool   running	  = true;
 	Uint64 last_ticks = SDL_GetTicksNS();
@@ -78,8 +79,7 @@ int main() {
 		tilemap_render(renderer, backgroundTiles);
 		player_render(renderer, &player);
 
-		for (size_t i = 0; i < sizeof(projectile_pool.items) / sizeof(projectile_pool.items[0]);
-			 i++) {
+		for (size_t i = 0; i < PROJECTILE_POOL_MAX_PROJECTILES; i++) {
 
 			Projectile *p = &projectile_pool.items[i];
 			if (!p->is_active) {

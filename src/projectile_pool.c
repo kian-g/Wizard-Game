@@ -1,15 +1,16 @@
 #include "projectile_pool.h"
+#include "game_settings.h"
 #include "projectile.h"
 #include "util/ansi_colors.h"
 #include <stddef.h>
 
 void projectile_pool_initialize(ProjectilePool *pool) {
 	pool->free_head		   = 0;
-	pool->shoot_cooldown   = 0.1f;
+	pool->shoot_cooldown   = PROJECTILE_POOL_SHOOT_COOLDOWN;
 	pool->current_cooldown = 0.0f;
 	pool->can_shoot		   = true;
 
-	for (int i = 0; i < 100; i++) {
+	for (int i = 0; i < PROJECTILE_POOL_MAX_PROJECTILES; i++) {
 		pool->items[i].is_active = false;
 		pool->items[i].speed	 = 80;
 		pool->items[i].next_free = (i + 1 < 100) ? (i + 1) : -1; // : INVALID_INDEX
@@ -26,8 +27,7 @@ void projectile_pool_update(ProjectilePool *projectile_pool, float dt) {
 		projectile_pool->can_shoot		  = true;
 	}
 
-	for (size_t i = 0; i < sizeof(projectile_pool->items) / sizeof(projectile_pool->items[0]);
-		 i++) {
+	for (size_t i = 0; i < PROJECTILE_POOL_MAX_PROJECTILES; i++) {
 
 		Projectile *p = &projectile_pool->items[i];
 		if (!p->is_active) {
@@ -60,7 +60,7 @@ Projectile *projectile_pool_spawn(ProjectilePool *pool, Vec2 position, Vec2 dire
 	p->is_active  = true;
 	p->should_die = false;
 	p->time_alive = 0.0f;
-	p->lifespan	  = 2.0f;
+	p->lifespan	  = PROJECTILE_LIFESPAN;
 
 	return p;
 }

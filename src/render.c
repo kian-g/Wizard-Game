@@ -1,4 +1,5 @@
 #include "render.h"
+#include "game_settings.h"
 #include "player.h"
 #include "tilemap.h"
 #include "util/ansi_colors.h"
@@ -40,7 +41,7 @@ void tilemap_render(SDL_Renderer *renderer, TileMap *map) {
 
 	for (int row = 0; row < map->rows; row++) {
 		for (int col = 0; col < map->cols; col++) {
-			SDL_FRect dstrect = {col * 16, row * 16, 16, 16};
+			SDL_FRect dstrect = {col * TILE_WIDTH, row * TILE_HEIGHT, TILE_WIDTH, TILE_HEIGHT};
 			SDL_RenderTexture(renderer, map->texture, NULL, &dstrect);
 		}
 	}

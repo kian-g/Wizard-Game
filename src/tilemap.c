@@ -1,11 +1,12 @@
 #include "tilemap.h"
 #include "./util/ansi_colors.h"
+#include "game_settings.h"
 #include <SDL3_image/SDL_image.h>
 #include <stddef.h>
 #include <stdlib.h>
 
-TileMap *tilemap_create(int rows, int cols, SDL_Renderer *renderer, char *texture_path) {
-	if (rows <= 0 || cols <= 0 || !renderer || !texture_path) {
+TileMap *tilemap_create(int rows, int cols, SDL_Renderer *renderer) {
+	if (rows <= 0 || cols <= 0) {
 		LOG_WARN("tilemap not created");
 		return NULL;
 	}
@@ -32,7 +33,7 @@ TileMap *tilemap_create(int rows, int cols, SDL_Renderer *renderer, char *textur
 		}
 	}
 
-	map->texture = IMG_LoadTexture(renderer, texture_path);
+	map->texture = IMG_LoadTexture(renderer, TILEMAP_TEXTURE_PATH);
 
 	if (!map->texture) {
 		LOG_ERR("Map texture is NULL");
