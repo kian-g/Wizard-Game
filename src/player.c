@@ -18,7 +18,7 @@ void player_init(Player *player, ProjectilePool *projectile_pool, Vec2 spawn_pos
 
 	s_renderer = renderer;
 
-	player->velocity_vector = (Vec2){0.0f, 0.0f};
+	player->velocity_vector = vec2_zero();
 	player->position		= spawn_position;
 	player->speed			= PLAYER_SPEED;
 	player->projectile_pool = projectile_pool;
