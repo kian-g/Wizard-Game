@@ -59,6 +59,7 @@ void player_update(Player* player, const InputState* input, float dt) {
 	if (input->move_right) {
 		move_vec.x += 1;
 	}
+	vec2_normalize_inplace(&move_vec);
 
 	Vec2 desired_position =
 		vec2_add(player->position, vec2_scalar_mult(move_vec, dt * player->speed));
