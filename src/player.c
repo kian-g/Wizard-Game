@@ -60,10 +60,8 @@ void player_update(Player* player, const InputState* input, float dt) {
 
 	Vec2 desired_position =
 		vec2_add(player->position, vec2_scalar_mult(move_vec, dt * player->speed));
-	SDL_FRect hitbox = {.x = desired_position.x,
-						.y = desired_position.y,
-						.w = PLAYER_WIDTH,
-						.h = PLAYER_HEIGHT};
+	SDL_FRect hitbox = {
+		.x = desired_position.x, .y = desired_position.y, .w = PLAYER_WIDTH, .h = PLAYER_HEIGHT};
 
 	if (!collision_rect_hits_tilemap(player->tilemap, hitbox)) {
 		player->position = desired_position;
@@ -71,16 +69,22 @@ void player_update(Player* player, const InputState* input, float dt) {
 
 	// Shoot
 	if (player->projectile_pool->can_shoot && input->left_mouse_button_down) {
-		Vec2 direction_vector = (Vec2){input->virtual_mouse_x - player->position.x,
-									   input->virtual_mouse_y - player->position.y};
-		vec2_normalize_inplace(&direction_vector);
+		float offset_x = (PLAYER_WIDTH / 2.0f) - (PROJECTILE_BOUNDING_WIDTH / 2.0f);
+		float offset_y = (PLAYER_HEIGHT / 2.0f) - (PROJECTILE_BOUNDING_HEIGHT / 2.0f);
 
-		float spawn_x = (PLAYER_WIDTH / 2.0f) - (PROJECTILE_BOUNDING_WIDTH / 2.0f);
-		float spawn_y = (PLAYER_HEIGHT / 2.0f) + -(PROJECTILE_BOUNDING_HEIGHT / 2.0f);
+		Vec2 spawn_pos = {player->position.x + offset_x, player->position.y + offset_y};
 
-		projectile_pool_spawn(player->projectile_pool,
-							  (Vec2){player->position.x + spawn_x, player->position.y + spawn_y},
-							  direction_vector);
+		Vec2 target_pos = {input->virtual_mouse_x - (PROJECTILE_BOUNDING_WIDTH / 2.0f),
+						   input->virtual_mouse_y - (PROJECTILE_BOUNDING_HEIGHT / 2.0f)};
+
+		Vec2 direction_vector = {target_pos.x - spawn_pos.x, target_pos.y - spawn_pos.y};
+
+		float len_sq =
+			direction_vector.x * direction_vector.x + direction_vector.y * direction_vector.y;
+		if (len_sq > 1e-6f) {
+			vec2_normalize_inplace(&direction_vector);
+			projectile_pool_spawn(player->projectile_pool, spawn_pos, direction_vector);
+		}
 	}
 }
 
