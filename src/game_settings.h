@@ -14,7 +14,7 @@ typedef enum {
 } EventType;
 
 // Player
-static const float PLAYER_SPEED		   = 75.0f;
+static const float PLAYER_SPEED		   = 65.0f;
 static const int   PLAYER_WIDTH		   = 16;
 static const int   PLAYER_HEIGHT	   = 16;
 static const char* PLAYER_TEXTURE_PATH = "./assets/player.png";
@@ -22,9 +22,9 @@ static const char* PLAYER_TEXTURE_PATH = "./assets/player.png";
 // Projectile/Pool
 #define PROJECTILE_POOL_MAX_PROJECTILES 100
 static const char* PROJECTILE_TEXTURE_PATH		  = "./assets/projectile.png";
-static const float PROJECTILE_POOL_SHOOT_COOLDOWN = 0.001f;
-static const float PROJECTILE_SPEED				  = 80.0f;
-static const float PROJECTILE_LIFESPAN			  = 2.0f;
+static const float PROJECTILE_POOL_SHOOT_COOLDOWN = 0.32f;
+static const float PROJECTILE_SPEED				  = 95.0f;
+static const float PROJECTILE_LIFESPAN			  = 5.0f;
 
 // Tilemap
 static const char* TILESET_TEXTURE_PATH = "./assets/tileset.png";
