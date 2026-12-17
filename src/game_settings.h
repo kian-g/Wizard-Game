@@ -6,10 +6,14 @@ static const int VIRTUAL_HEIGHT = 180;
 
 // Player
 static const float PLAYER_SPEED		   = 75.0f;
+static const int   PLAYER_WIDTH		   = 16;
+static const int   PLAYER_HEIGHT	   = 16;
 static const char* PLAYER_TEXTURE_PATH = "./assets/player.png";
 
 // Projectile/Pool
 #define PROJECTILE_POOL_MAX_PROJECTILES 100
+static const int   PROJECTILE_BOUNDING_WIDTH	  = 5;
+static const int   PROJECTILE_BOUNDING_HEIGHT	  = 5;
 static const float PROJECTILE_POOL_SHOOT_COOLDOWN = 0.001f;
 static const float PROJECTILE_SPEED				  = 80.0f;
 static const float PROJECTILE_LIFESPAN			  = 2.0f;

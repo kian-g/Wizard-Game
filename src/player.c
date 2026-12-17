@@ -55,8 +55,12 @@ void player_update(Player* player, InputState* input, float dt) {
 	if (buttons & SDL_BUTTON_LMASK & player->projectile_pool->can_shoot) {
 		Vec2 direction_vector = (Vec2){mouse_x - player->position.x, mouse_y - player->position.y};
 		vec2_normalize_inplace(&direction_vector);
+
+		float spawn_x = (PLAYER_WIDTH / 2.0f) - (PROJECTILE_BOUNDING_WIDTH / 2.0f);
+		float spawn_y = (PLAYER_HEIGHT / 2.0f) + -(PROJECTILE_BOUNDING_HEIGHT / 2.0f);
+
 		projectile_pool_spawn(player->projectile_pool,
-							  (Vec2){player->position.x, player->position.y},
+							  (Vec2){player->position.x + spawn_x, player->position.y + spawn_y},
 							  direction_vector);
 	}
 }
