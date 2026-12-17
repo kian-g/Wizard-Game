@@ -48,8 +48,7 @@ int main() {
 		LOG_ERR("SDL_GetRenderLogicalPresentation failed: %s", SDL_GetError());
 		return -1;
 	}
-	TileMap* backgroundTiles =
-		tilemap_create(pixelHeight / TILE_HEIGHT, pixelWidth / TILE_WIDTH, renderer);
+	TileMap* tilemap = tilemap_create(pixelHeight / TILE_HEIGHT, pixelWidth / TILE_WIDTH, renderer);
 
 	bool	   running	  = true;
 	Uint64	   last_ticks = SDL_GetTicksNS();
@@ -71,7 +70,7 @@ int main() {
 		SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
 		SDL_RenderClear(renderer);
 
-		tilemap_render(renderer, backgroundTiles);
+		tilemap_render_layer(renderer, tilemap, tilemap->ground_layer);
 		player_render(renderer, &player);
 
 		for (size_t i = 0; i < PROJECTILE_POOL_MAX_PROJECTILES; i++) {

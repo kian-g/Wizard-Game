@@ -14,5 +14,4 @@ typedef struct {
 
 void render_init(RenderSetup* renderSetup);
 void player_render(SDL_Renderer* renderer, Player* player);
-void tilemap_render(SDL_Renderer* renderer, TileMap* map);
 void projectile_render(SDL_Renderer* renderer, Projectile* projectile);

@@ -6,7 +6,6 @@
 
 #include "game_settings.h"
 #include "player.h"
-#include "tilemap.h"
 #include "util/ansi_colors.h"
 
 void player_render(SDL_Renderer* renderer, Player* player) {
@@ -25,27 +24,6 @@ void player_render(SDL_Renderer* renderer, Player* player) {
 	SDL_FRect sizeRect = {
 		player->position.x, player->position.y, player->texture->w, player->texture->h};
 	SDL_RenderTexture(renderer, player->texture, NULL, &sizeRect);
-}
-
-void tilemap_render(SDL_Renderer* renderer, TileMap* map) {
-	if (!renderer) {
-		LOG_ERR("*renderer is null");
-		return;
-	}
-
-	if (!map) {
-		LOG_ERR("*map is null");
-		return;
-	}
-
-	SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
-
-	for (int row = 0; row < map->rows; row++) {
-		for (int col = 0; col < map->cols; col++) {
-			SDL_FRect dstrect = {col * TILE_WIDTH, row * TILE_HEIGHT, TILE_WIDTH, TILE_HEIGHT};
-			SDL_RenderTexture(renderer, map->texture, NULL, &dstrect);
-		}
-	}
 }
 
 void projectile_render(SDL_Renderer* renderer, Projectile* projectile) {
