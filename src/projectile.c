@@ -1,7 +1,8 @@
 #include "projectile.h"
 
+#include <SDL3_image/SDL_image.h>
+
 #include "collision.h"
-#include "game_settings.h"
 #include "util/ansi_colors.h"
 #include "util/vec2.h"
 
@@ -21,8 +22,8 @@ void projectile_update(Projectile* projectile, TileMap* map, float dt) {
 
 	SDL_FRect hitbox = {.x = desired_position.x,
 						.y = desired_position.y,
-						.w = PROJECTILE_BOUNDING_WIDTH,
-						.h = PROJECTILE_BOUNDING_HEIGHT};
+						.w = projectile->bounding_width,
+						.h = projectile->bounding_height};
 	if (collision_rect_hits_tilemap(map, hitbox)) {
 		projectile->should_die = true;
 	}

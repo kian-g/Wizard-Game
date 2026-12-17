@@ -71,28 +71,27 @@ void player_update(Player* player, const InputState* input, float dt) {
 
 	// Shoot
 	if (player->projectile_pool->can_shoot && input->left_mouse_button_down) {
-		float offset_x = (PLAYER_WIDTH / 2.0f) - (PROJECTILE_BOUNDING_WIDTH / 2.0f);
-		float offset_y = (PLAYER_HEIGHT / 2.0f) - (PROJECTILE_BOUNDING_HEIGHT / 2.0f);
+		float half_w = player->projectile_pool->projectile_bounding_height / 2.0f;
+		float half_h = player->projectile_pool->projectile_bounding_height / 2.0f;
 
-		Vec2 spawn_pos = {player->position.x + offset_x, player->position.y + offset_y};
+		Vec2 spawn_pos = {player->position.x + (PLAYER_WIDTH / 2.0f) - half_w,
+						  player->position.y + (PLAYER_HEIGHT / 2.0f) - half_h};
 
-		Vec2 target_pos = {input->virtual_mouse_x - (PROJECTILE_BOUNDING_WIDTH / 2.0f),
-						   input->virtual_mouse_y - (PROJECTILE_BOUNDING_HEIGHT / 2.0f)};
+		Vec2 target_pos = {input->virtual_mouse_x - half_w, input->virtual_mouse_y - half_h};
 
 		Vec2 direction_vector = {target_pos.x - spawn_pos.x, target_pos.y - spawn_pos.y};
 
 		float len_sq =
 			direction_vector.x * direction_vector.x + direction_vector.y * direction_vector.y;
-
-		Projectile* spawned_projectile = NULL;
 		if (len_sq > 1e-6f) {
 			vec2_normalize_inplace(&direction_vector);
-			spawned_projectile =
+			Projectile* spawned =
 				projectile_pool_spawn(player->projectile_pool, spawn_pos, direction_vector);
-		}
 
-		if (spawned_projectile) {
-			projectile_apply_modifiers(spawned_projectile, &player->projectile_modifiers);
+			if (spawned) {
+				projectile_init(player->projectile_pool, spawned);
+				projectile_apply_modifiers(spawned, &player->projectile_modifiers);
+			}
 		}
 	}
 }

@@ -4,7 +4,6 @@
 #include <SDL3_image/SDL_image.h>
 #include <stdlib.h>
 
-#include "game_settings.h"
 #include "player.h"
 #include "util/ansi_colors.h"
 
@@ -38,12 +37,10 @@ void projectile_render(SDL_Renderer* renderer, Projectile* projectile) {
 
 	SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
 
-	SDL_FRect rect = {
-		.x = projectile->position.x,
-		.y = projectile->position.y,
-		.w = PROJECTILE_BOUNDING_WIDTH,
-		.h = PROJECTILE_BOUNDING_HEIGHT,
-	};
+	SDL_FRect rect = {.x = projectile->position.x,
+					  .y = projectile->position.y,
+					  .w = projectile->bounding_width,
+					  .h = projectile->bounding_height};
 
-	SDL_RenderRect(renderer, &rect);
+	SDL_RenderTexture(renderer, projectile->texture, NULL, &rect);
 }

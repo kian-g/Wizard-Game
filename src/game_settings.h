@@ -21,8 +21,7 @@ static const char* PLAYER_TEXTURE_PATH = "./assets/player.png";
 
 // Projectile/Pool
 #define PROJECTILE_POOL_MAX_PROJECTILES 100
-static const int   PROJECTILE_BOUNDING_WIDTH	  = 5;
-static const int   PROJECTILE_BOUNDING_HEIGHT	  = 5;
+static const char* PROJECTILE_TEXTURE_PATH		  = "./assets/projectile.png";
 static const float PROJECTILE_POOL_SHOOT_COOLDOWN = 0.001f;
 static const float PROJECTILE_SPEED				  = 80.0f;
 static const float PROJECTILE_LIFESPAN			  = 2.0f;

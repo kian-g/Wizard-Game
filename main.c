@@ -37,7 +37,7 @@ int main() {
 	}
 
 	ProjectilePool projectile_pool;
-	projectile_pool_initialize(&projectile_pool);
+	projectile_pool_initialize(renderer, &projectile_pool);
 
 	int pixelWidth;
 	int pixelHeight;
