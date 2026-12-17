@@ -1,6 +1,7 @@
 #include "tilemap.h"
 
 #include <SDL3_image/SDL_image.h>
+#include <math.h>
 #include <stddef.h>
 #include <stdlib.h>
 
@@ -25,17 +26,28 @@ TileMap* tilemap_create(int rows, int cols, SDL_Renderer* renderer) {
 
 	map->ground_layer	 = malloc(count * sizeof *map->ground_layer);
 	map->collision_layer = calloc(count, sizeof *map->collision_layer);
+	map->wall_layer		 = calloc(count, sizeof *map->wall_layer);
 
-	if (!map->ground_layer || !map->collision_layer) {
+	if (!map->ground_layer || !map->collision_layer || !map->wall_layer) {
 		tilemap_destroy(map);
 		return NULL;
 	}
 
 	for (size_t i = 0; i < count; i++) {
+		int row = (int)(i / (size_t)map->cols);
+		int col = (int)(i % (size_t)map->cols);
+
+		bool is_border = (row == 0 || row == map->rows - 1 || col == 0 || col == map->cols - 1);
+
+		if (is_border) {
+			map->wall_layer[i]		= TILE_WALL;
+			map->collision_layer[i] = COL_SOLID;
+		}
+
 		map->ground_layer[i] = TILE_GROUND;
 	}
 
-	map->texture = IMG_LoadTexture(renderer, TILEMAP_TEXTURE_PATH);
+	map->texture = IMG_LoadTexture(renderer, TILESET_TEXTURE_PATH);
 	if (!map->texture) {
 		LOG_ERR("Map texture is NULL");
 	} else {
@@ -108,6 +120,42 @@ void tilemap_render_layer(SDL_Renderer* renderer, const TileMap* map, const Tile
 	}
 }
 
+int tilemap_world_to_col(float world_x) {
+	return (int)floorf(world_x / (float)TILE_WIDTH);
+}
+
+int tilemap_world_to_row(float world_y) {
+	return (int)floorf(world_y / (float)TILE_HEIGHT);
+}
+
+void tilemap_world_to_tile(float world_x, float world_y, int* out_row, int* out_col) {
+	if (out_row) {
+		*out_row = tilemap_world_to_row(world_y);
+	}
+	if (out_col) {
+		*out_col = tilemap_world_to_col(world_x);
+	}
+}
+
+void tilemap_vec2_to_tile(Vec2 world_pos, int* out_row, int* out_col) {
+	tilemap_world_to_tile(world_pos.x, world_pos.y, out_row, out_col);
+}
+
+float tilemap_col_to_world_x(int col) {
+	return (float)(col * TILE_WIDTH);
+}
+
+float tilemap_row_to_world_y(int row) {
+	return (float)(row * TILE_HEIGHT);
+}
+
+Vec2 tilemap_tile_to_world_center(int row, int col) {
+	return (Vec2){
+		.x = (float)(col * TILE_WIDTH) + ((float)TILE_WIDTH * 0.5f),
+		.y = (float)(row * TILE_HEIGHT) + ((float)TILE_HEIGHT * 0.5f),
+	};
+}
+
 void tilemap_destroy(TileMap* map) {
 	if (!map) {
 		return;
@@ -118,6 +166,7 @@ void tilemap_destroy(TileMap* map) {
 	}
 
 	free(map->ground_layer);
+	free(map->wall_layer);
 	free(map->collision_layer);
 	free(map);
 }

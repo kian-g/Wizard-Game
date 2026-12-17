@@ -72,6 +72,7 @@ int main() {
 
 		tilemap_render_layer(renderer, tilemap, tilemap->ground_layer);
 		player_render(renderer, &player);
+		tilemap_render_layer(renderer, tilemap, tilemap->wall_layer);
 
 		for (size_t i = 0; i < PROJECTILE_POOL_MAX_PROJECTILES; i++) {
 

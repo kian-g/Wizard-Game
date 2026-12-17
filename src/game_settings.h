@@ -28,6 +28,6 @@ static const float PROJECTILE_SPEED				  = 80.0f;
 static const float PROJECTILE_LIFESPAN			  = 2.0f;
 
 // Tilemap
-static const char* TILEMAP_TEXTURE_PATH = "./assets/floor_tile.png";
+static const char* TILESET_TEXTURE_PATH = "./assets/tileset.png";
 static const int   TILE_WIDTH			= 16;
 static const int   TILE_HEIGHT			= 16;
