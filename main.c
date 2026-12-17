@@ -1,6 +1,7 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 #include <stdbool.h>
+#include <stdlib.h>
 
 #include "src/game_settings.h"
 #include "src/input.h"
@@ -90,6 +91,7 @@ int main() {
 	// Game cleanup
 
 	player_destroy(&player);
+	tilemap_destroy(tilemap);
 
 	SDL_DestroyRenderer(renderer);
 	SDL_DestroyWindow(window);
