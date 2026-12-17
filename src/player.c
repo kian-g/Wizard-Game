@@ -34,26 +34,32 @@ void player_init(Player*		 player,
 	}
 }
 
-void player_update(Player* player, InputState* input, float dt) {
+void player_update(Player* player, const InputState* input, float dt) {
 	if (!player) {
 		return;
 	}
 
-	player->velocity_vector.x = input->move_x;
-	player->velocity_vector.y = input->move_y;
-
 	// Move
-	player->position =
-		vec2_add(player->position, vec2_scalar_mult(player->velocity_vector, player->speed * dt));
+	Vec2 move_vec = vec2_zero();
+	if (input->move_down) {
+		move_vec.y += 1;
+	}
+	if (input->move_up) {
+		move_vec.y -= 1;
+	}
+	if (input->move_left) {
+		move_vec.x -= 1;
+	}
+	if (input->move_right) {
+		move_vec.x += 1;
+	}
+	vec2_normalize_inplace(&move_vec);
+	player->position = vec2_add(player->position, vec2_scalar_mult(move_vec, dt * player->speed));
 
 	// Shoot
-	float				 mouse_x;
-	float				 mouse_y;
-	SDL_MouseButtonFlags buttons = SDL_GetMouseState(&mouse_x, &mouse_y);
-	SDL_RenderCoordinatesFromWindow(s_renderer, mouse_x, mouse_y, &mouse_x, &mouse_y);
-
-	if (buttons & SDL_BUTTON_LMASK & player->projectile_pool->can_shoot) {
-		Vec2 direction_vector = (Vec2){mouse_x - player->position.x, mouse_y - player->position.y};
+	if (player->projectile_pool->can_shoot && input->left_mouse_button_down) {
+		Vec2 direction_vector = (Vec2){input->virtual_mouse_x - player->position.x,
+									   input->virtual_mouse_y - player->position.y};
 		vec2_normalize_inplace(&direction_vector);
 
 		float spawn_x = (PLAYER_WIDTH / 2.0f) - (PROJECTILE_BOUNDING_WIDTH / 2.0f);

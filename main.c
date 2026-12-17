@@ -36,9 +36,6 @@ int main() {
 		LOG_WARN("VSync not enabled: %s", SDL_GetError());
 	}
 
-	InputState input;
-	input_init(&input);
-
 	ProjectilePool projectile_pool;
 	projectile_pool_initialize(&projectile_pool);
 
@@ -54,22 +51,19 @@ int main() {
 	TileMap* backgroundTiles =
 		tilemap_create(pixelHeight / TILE_HEIGHT, pixelWidth / TILE_WIDTH, renderer);
 
-	bool   running	  = true;
-	Uint64 last_ticks = SDL_GetTicksNS();
-
+	bool	   running	  = true;
+	Uint64	   last_ticks = SDL_GetTicksNS();
+	InputState input	  = {0};
 	while (running) {
-		SDL_Event event;
-		while (SDL_PollEvent(&event)) {
-			if (event.type == SDL_EVENT_QUIT) {
-				running = false;
-			}
+		input_update(&input, renderer);
+		if (input.quit_requested) {
+			running = false;
 		}
 
 		Uint64 now = SDL_GetTicksNS();
 		float  dt  = (float)(now - last_ticks) / 1000000000.0f;
 		last_ticks = now;
 
-		input_update(&input);
 		player_update(&player, &input, dt);
 		projectile_pool_update(&projectile_pool, dt);
 

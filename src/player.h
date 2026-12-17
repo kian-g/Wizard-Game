@@ -18,5 +18,5 @@ void player_init(Player*		 player,
 				 ProjectilePool* projectile_pool,
 				 Vec2			 spawn_position,
 				 SDL_Renderer*	 renderer);
-void player_update(Player* player, InputState* input, float dt);
+void player_update(Player* player, const InputState* input, float dt);
 void player_destroy(Player* player);
