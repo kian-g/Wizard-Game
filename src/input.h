@@ -7,5 +7,5 @@ typedef struct {
 	float move_y;
 } InputState;
 
-void input_init(InputState *input);
-void input_update(InputState *input);
+void input_init(InputState* input);
+void input_update(InputState* input);

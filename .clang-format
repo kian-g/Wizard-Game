@@ -7,8 +7,42 @@ UseTab: Always
 ColumnLimit: 100
 AllowShortFunctionsOnASingleLine: None
 
+# Braces, initializer lists, and line breaks
+BreakBeforeBraces: Attach
+BreakConstructorInitializers: BeforeColon
+ConstructorInitializerIndentWidth: 4
+BinPackArguments: false
+BinPackParameters: false
+
+# Pointers, alignment, and comments
+PointerAlignment: Left
+DerivePointerAlignment: false
 AlignConsecutiveAssignments: Consecutive
 AlignConsecutiveDeclarations: Consecutive
 AlignTrailingComments: true
 AlignAfterOpenBracket: Align
 AlignOperands: Align
+MaxEmptyLinesToKeep: 1
+
+# Short statements & blocks
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+
+# Includes
+SortIncludes: CaseSensitive
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex: '^<.*>'
+    Priority: 1
+    CaseSensitive: false
+  - Regex: '^"src/'
+    Priority: 2
+    CaseSensitive: true
+  - Regex: '^"src/util/'
+    Priority: 3
+    CaseSensitive: true
+  - Regex: '.*'
+    Priority: 4
+    CaseSensitive: true

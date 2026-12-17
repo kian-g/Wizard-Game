@@ -1,10 +1,12 @@
 #include "projectile_pool.h"
+
+#include <stddef.h>
+
 #include "game_settings.h"
 #include "projectile.h"
 #include "util/ansi_colors.h"
-#include <stddef.h>
 
-void projectile_pool_initialize(ProjectilePool *pool) {
+void projectile_pool_initialize(ProjectilePool* pool) {
 	pool->free_head		   = 0;
 	pool->shoot_cooldown   = PROJECTILE_POOL_SHOOT_COOLDOWN;
 	pool->current_cooldown = 0.0f;
@@ -17,7 +19,7 @@ void projectile_pool_initialize(ProjectilePool *pool) {
 	}
 }
 
-void projectile_pool_update(ProjectilePool *projectile_pool, float dt) {
+void projectile_pool_update(ProjectilePool* projectile_pool, float dt) {
 	if (projectile_pool->current_cooldown > 0) {
 		projectile_pool->current_cooldown -= dt;
 	}
@@ -29,7 +31,7 @@ void projectile_pool_update(ProjectilePool *projectile_pool, float dt) {
 
 	for (size_t i = 0; i < PROJECTILE_POOL_MAX_PROJECTILES; i++) {
 
-		Projectile *p = &projectile_pool->items[i];
+		Projectile* p = &projectile_pool->items[i];
 		if (!p->is_active) {
 			continue;
 		}
@@ -42,7 +44,7 @@ void projectile_pool_update(ProjectilePool *projectile_pool, float dt) {
 	}
 }
 
-Projectile *projectile_pool_spawn(ProjectilePool *pool, Vec2 position, Vec2 direction) {
+Projectile* projectile_pool_spawn(ProjectilePool* pool, Vec2 position, Vec2 direction) {
 	if (pool->free_head == -1) {
 		LOG_WARN("Bullet pool is full");
 		return NULL;
@@ -52,7 +54,7 @@ Projectile *projectile_pool_spawn(ProjectilePool *pool, Vec2 position, Vec2 dire
 	pool->can_shoot		   = false;
 
 	int			idx = pool->free_head;
-	Projectile *p	= &pool->items[idx];
+	Projectile* p	= &pool->items[idx];
 	pool->free_head = p->next_free;
 
 	p->position	  = position;
@@ -65,7 +67,7 @@ Projectile *projectile_pool_spawn(ProjectilePool *pool, Vec2 position, Vec2 dire
 	return p;
 }
 
-void projectile_pool_despawn(ProjectilePool *pool, Projectile *p) {
+void projectile_pool_despawn(ProjectilePool* pool, Projectile* p) {
 	if (!p || !p->is_active) {
 		LOG_WARN("Attempted to despawn inactive or NULL projectile");
 		return;

@@ -52,9 +52,9 @@
 #define ANSI_BG_BRIGHT_WHITE "\033[107m"
 
 #define LOG_ERR(fmt, ...)                                                                          \
-	SDL_LogError(SDL_LOG_CATEGORY_ERROR, ANSI_FG_RED "[%s:%d] " fmt ANSI_RESET, __FILE__,          \
-				 __LINE__, ##__VA_ARGS__)
+	SDL_LogError(                                                                                  \
+		SDL_LOG_CATEGORY_ERROR, ANSI_FG_RED "[%s:%d] " fmt ANSI_RESET, __FILE__, __LINE__, ##__VA_ARGS__)
 
 #define LOG_WARN(fmt, ...)                                                                         \
-	SDL_LogWarn(SDL_LOG_CATEGORY_APPLICATION, ANSI_FG_YELLOW "[%s:%d] " fmt ANSI_RESET, __FILE__,  \
-				__LINE__, ##__VA_ARGS__)
+	SDL_LogWarn(                                                                                   \
+		SDL_LOG_CATEGORY_APPLICATION, ANSI_FG_YELLOW "[%s:%d] " fmt ANSI_RESET, __FILE__, __LINE__, ##__VA_ARGS__)

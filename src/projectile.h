@@ -1,7 +1,8 @@
 #pragma once
 
-#include "util/vec2.h"
 #include <stdbool.h>
+
+#include "util/vec2.h"
 
 typedef struct {
 	Vec2  position;
@@ -14,4 +15,4 @@ typedef struct {
 	int	  next_free; // Only used when is_active is false
 } Projectile;
 
-void projectile_update(Projectile *projectile, float dt);
+void projectile_update(Projectile* projectile, float dt);

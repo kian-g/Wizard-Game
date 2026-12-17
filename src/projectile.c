@@ -1,7 +1,8 @@
 #include "projectile.h"
+
 #include "util/ansi_colors.h"
 
-void projectile_update(Projectile *projectile, float dt) {
+void projectile_update(Projectile* projectile, float dt) {
 	if (!projectile) {
 		LOG_ERR("projectile is NULL");
 	}

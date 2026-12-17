@@ -19,7 +19,7 @@ static inline Vec2 vec2_scalar_mult(Vec2 v, float s) {
 	return (Vec2){v.x * s, v.y * s};
 }
 
-static inline void vec2_normalize_inplace(Vec2 *v) {
+static inline void vec2_normalize_inplace(Vec2* v) {
 	float mag = sqrtf(v->x * v->x + v->y * v->y);
 
 	if (mag == 0) {

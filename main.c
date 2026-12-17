@@ -1,3 +1,7 @@
+#include <SDL3/SDL.h>
+#include <SDL3/SDL_main.h>
+#include <stdbool.h>
+
 #include "src/game_settings.h"
 #include "src/input.h"
 #include "src/player.h"
@@ -7,9 +11,6 @@
 #include "src/tilemap.h"
 #include "src/util/ansi_colors.h"
 #include "src/util/vec2.h"
-#include <SDL3/SDL.h>
-#include <SDL3/SDL_main.h>
-#include <stdbool.h>
 
 int main() {
 	if (!SDL_Init(SDL_INIT_VIDEO)) {
@@ -17,19 +18,19 @@ int main() {
 		return -1;
 	}
 
-	SDL_Window	 *window   = NULL;
-	SDL_Renderer *renderer = NULL;
+	SDL_Window*	  window   = NULL;
+	SDL_Renderer* renderer = NULL;
 
 	int windowWidth	 = 1280;
 	int windowHeight = 720;
 
-	SDL_CreateWindowAndRenderer("Game", windowWidth, windowHeight, SDL_WINDOW_RESIZABLE, &window,
-								&renderer);
+	SDL_CreateWindowAndRenderer(
+		"Game", windowWidth, windowHeight, SDL_WINDOW_RESIZABLE, &window, &renderer);
 
 	SDL_SetDefaultTextureScaleMode(renderer, SDL_SCALEMODE_PIXELART);
 
-	SDL_SetRenderLogicalPresentation(renderer, VIRTUAL_WIDTH, VIRTUAL_HEIGHT,
-									 SDL_LOGICAL_PRESENTATION_LETTERBOX);
+	SDL_SetRenderLogicalPresentation(
+		renderer, VIRTUAL_WIDTH, VIRTUAL_HEIGHT, SDL_LOGICAL_PRESENTATION_LETTERBOX);
 
 	if (!SDL_SetRenderVSync(renderer, 1)) {
 		LOG_WARN("VSync not enabled: %s", SDL_GetError());
@@ -50,7 +51,7 @@ int main() {
 		LOG_ERR("SDL_GetRenderLogicalPresentation failed: %s", SDL_GetError());
 		return -1;
 	}
-	TileMap *backgroundTiles =
+	TileMap* backgroundTiles =
 		tilemap_create(pixelHeight / TILE_HEIGHT, pixelWidth / TILE_WIDTH, renderer);
 
 	bool   running	  = true;
@@ -81,7 +82,7 @@ int main() {
 
 		for (size_t i = 0; i < PROJECTILE_POOL_MAX_PROJECTILES; i++) {
 
-			Projectile *p = &projectile_pool.items[i];
+			Projectile* p = &projectile_pool.items[i];
 			if (!p->is_active) {
 				continue;
 			}

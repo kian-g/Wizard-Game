@@ -1,14 +1,15 @@
 #include "render.h"
-#include "game_settings.h"
-#include "player.h"
-#include "tilemap.h"
-#include "util/ansi_colors.h"
 
 #include <SDL3/SDL_render.h>
 #include <SDL3_image/SDL_image.h>
 #include <stdlib.h>
 
-void player_render(SDL_Renderer *renderer, Player *player) {
+#include "game_settings.h"
+#include "player.h"
+#include "tilemap.h"
+#include "util/ansi_colors.h"
+
+void player_render(SDL_Renderer* renderer, Player* player) {
 	if (!renderer) {
 		LOG_ERR("*renderer is null");
 		return;
@@ -21,12 +22,12 @@ void player_render(SDL_Renderer *renderer, Player *player) {
 
 	SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
 
-	SDL_FRect sizeRect = {player->position.x, player->position.y, player->texture->w,
-						  player->texture->h};
+	SDL_FRect sizeRect = {
+		player->position.x, player->position.y, player->texture->w, player->texture->h};
 	SDL_RenderTexture(renderer, player->texture, NULL, &sizeRect);
 }
 
-void tilemap_render(SDL_Renderer *renderer, TileMap *map) {
+void tilemap_render(SDL_Renderer* renderer, TileMap* map) {
 	if (!renderer) {
 		LOG_ERR("*renderer is null");
 		return;
@@ -47,7 +48,7 @@ void tilemap_render(SDL_Renderer *renderer, TileMap *map) {
 	}
 }
 
-void projectile_render(SDL_Renderer *renderer, Projectile *projectile) {
+void projectile_render(SDL_Renderer* renderer, Projectile* projectile) {
 	if (!renderer) {
 		LOG_ERR("*renderer is null");
 		return;

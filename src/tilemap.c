@@ -1,11 +1,13 @@
 #include "tilemap.h"
-#include "./util/ansi_colors.h"
-#include "game_settings.h"
+
 #include <SDL3_image/SDL_image.h>
 #include <stddef.h>
 #include <stdlib.h>
 
-TileMap *tilemap_create(int rows, int cols, SDL_Renderer *renderer) {
+#include "./util/ansi_colors.h"
+#include "game_settings.h"
+
+TileMap* tilemap_create(int rows, int cols, SDL_Renderer* renderer) {
 	if (rows <= 0 || cols <= 0) {
 		LOG_WARN("tilemap not created");
 		return NULL;
@@ -13,7 +15,7 @@ TileMap *tilemap_create(int rows, int cols, SDL_Renderer *renderer) {
 
 	size_t count = (size_t)rows * (size_t)cols;
 
-	TileMap *map = malloc(sizeof *map);
+	TileMap* map = malloc(sizeof *map);
 	if (!map) {
 		return NULL;
 	}
@@ -42,12 +44,12 @@ TileMap *tilemap_create(int rows, int cols, SDL_Renderer *renderer) {
 	return map;
 }
 
-int tilemap_get_tile(TileMap *map, int row, int col) {
+int tilemap_get_tile(TileMap* map, int row, int col) {
 	// Index at y * width + x
 	return map->tiles[(size_t)row * (size_t)map->cols + (size_t)col];
 }
 
-void tilemap_set_tile(TileMap *map, int row, int col, TileTypes tileType) {
+void tilemap_set_tile(TileMap* map, int row, int col, TileTypes tileType) {
 	if (!map || row < 0 || col < 0 || row >= map->rows || col >= map->cols) {
 		return;
 	}
@@ -55,7 +57,7 @@ void tilemap_set_tile(TileMap *map, int row, int col, TileTypes tileType) {
 	map->tiles[(size_t)row * (size_t)map->cols + (size_t)col] = tileType;
 }
 
-void tilemap_destroy(TileMap *map) {
+void tilemap_destroy(TileMap* map) {
 	if (!map) {
 		return;
 	}

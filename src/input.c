@@ -1,8 +1,9 @@
 #include "input.h"
+
 #include <SDL3/SDL.h>
 #include <math.h>
 
-void input_init(InputState *input) {
+void input_init(InputState* input) {
 	if (!input) {
 		return;
 	}
@@ -11,7 +12,7 @@ void input_init(InputState *input) {
 	input->move_y = 0.0f;
 }
 
-void input_update(InputState *input) {
+void input_update(InputState* input) {
 	// TODO: Make input more agnostic (#25)
 	// TODO: Don't calculate player movement from keyboard (parent: #25) (#28)
 	// TODO: Add mouse input here (parent: #25) (#29)
@@ -20,7 +21,7 @@ void input_update(InputState *input) {
 		return;
 	}
 
-	const bool *keys = SDL_GetKeyboardState(NULL);
+	const bool* keys = SDL_GetKeyboardState(NULL);
 
 	float x = 0.0f;
 	float y = 0.0f;

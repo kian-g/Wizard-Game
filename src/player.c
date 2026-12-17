@@ -1,16 +1,20 @@
 #include "player.h"
+
+#include <SDL3_image/SDL_image.h>
+#include <stdlib.h>
+
 #include "game_settings.h"
 #include "input.h"
 #include "projectile_pool.h"
 #include "util/ansi_colors.h"
 #include "util/vec2.h"
-#include <SDL3_image/SDL_image.h>
-#include <stdlib.h>
 
-static SDL_Renderer *s_renderer;
+static SDL_Renderer* s_renderer;
 
-void player_init(Player *player, ProjectilePool *projectile_pool, Vec2 spawn_position,
-				 SDL_Renderer *renderer) {
+void player_init(Player*		 player,
+				 ProjectilePool* projectile_pool,
+				 Vec2			 spawn_position,
+				 SDL_Renderer*	 renderer) {
 	if (!player || !projectile_pool) {
 		LOG_ERR("Failed to initialize player");
 		return;
@@ -30,7 +34,7 @@ void player_init(Player *player, ProjectilePool *projectile_pool, Vec2 spawn_pos
 	}
 }
 
-void player_update(Player *player, InputState *input, float dt) {
+void player_update(Player* player, InputState* input, float dt) {
 	if (!player) {
 		return;
 	}
@@ -52,11 +56,12 @@ void player_update(Player *player, InputState *input, float dt) {
 		Vec2 direction_vector = (Vec2){mouse_x - player->position.x, mouse_y - player->position.y};
 		vec2_normalize_inplace(&direction_vector);
 		projectile_pool_spawn(player->projectile_pool,
-							  (Vec2){player->position.x, player->position.y}, direction_vector);
+							  (Vec2){player->position.x, player->position.y},
+							  direction_vector);
 	}
 }
 
-void player_destroy(Player *player) {
+void player_destroy(Player* player) {
 	if (!player) {
 		return;
 	}
