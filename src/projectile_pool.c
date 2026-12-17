@@ -4,6 +4,7 @@
 
 #include "game_settings.h"
 #include "projectile.h"
+#include "tilemap.h"
 #include "util/ansi_colors.h"
 
 void projectile_pool_initialize(ProjectilePool* pool) {
@@ -19,7 +20,7 @@ void projectile_pool_initialize(ProjectilePool* pool) {
 	}
 }
 
-void projectile_pool_update(ProjectilePool* projectile_pool, float dt) {
+void projectile_pool_update(ProjectilePool* projectile_pool, TileMap* map, float dt) {
 	if (projectile_pool->current_cooldown > 0) {
 		projectile_pool->current_cooldown -= dt;
 	}
@@ -36,7 +37,7 @@ void projectile_pool_update(ProjectilePool* projectile_pool, float dt) {
 			continue;
 		}
 
-		projectile_update(p, dt);
+		projectile_update(p, map, dt);
 
 		if (p->should_die) {
 			projectile_pool_despawn(projectile_pool, p);

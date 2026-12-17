@@ -39,9 +39,6 @@ int main() {
 	ProjectilePool projectile_pool;
 	projectile_pool_initialize(&projectile_pool);
 
-	Player player;
-	player_init(&player, &projectile_pool, (Vec2){100.0f, 100.0f}, renderer);
-
 	int pixelWidth;
 	int pixelHeight;
 	if (!SDL_GetRenderLogicalPresentation(renderer, &pixelWidth, &pixelHeight, NULL)) {
@@ -49,6 +46,9 @@ int main() {
 		return -1;
 	}
 	TileMap* tilemap = tilemap_create(pixelHeight / TILE_HEIGHT, pixelWidth / TILE_WIDTH, renderer);
+
+	Player player;
+	player_init(&player, &projectile_pool, (Vec2){100.0f, 100.0f}, renderer, tilemap);
 
 	bool	   running	  = true;
 	Uint64	   last_ticks = SDL_GetTicksNS();
@@ -64,7 +64,7 @@ int main() {
 		last_ticks = now;
 
 		player_update(&player, &input, dt);
-		projectile_pool_update(&projectile_pool, dt);
+		projectile_pool_update(&projectile_pool, tilemap, dt);
 
 		// DRAW
 		SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);

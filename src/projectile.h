@@ -2,6 +2,7 @@
 
 #include <stdbool.h>
 
+#include "tilemap.h"
 #include "util/vec2.h"
 
 typedef struct {
@@ -15,4 +16,4 @@ typedef struct {
 	int	  next_free; // Only used when is_active is false
 } Projectile;
 
-void projectile_update(Projectile* projectile, float dt);
+void projectile_update(Projectile* projectile, TileMap* map, float dt);

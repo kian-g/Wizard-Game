@@ -3,9 +3,11 @@
 #include <SDL3_image/SDL_image.h>
 #include <stdlib.h>
 
+#include "collision.h"
 #include "game_settings.h"
 #include "input.h"
 #include "projectile_pool.h"
+#include "tilemap.h"
 #include "util/ansi_colors.h"
 #include "util/vec2.h"
 
@@ -14,7 +16,8 @@ static SDL_Renderer* s_renderer;
 void player_init(Player*		 player,
 				 ProjectilePool* projectile_pool,
 				 Vec2			 spawn_position,
-				 SDL_Renderer*	 renderer) {
+				 SDL_Renderer*	 renderer,
+				 TileMap*		 map) {
 	if (!player || !projectile_pool) {
 		LOG_ERR("Failed to initialize player");
 		return;
@@ -26,6 +29,7 @@ void player_init(Player*		 player,
 	player->position		= spawn_position;
 	player->speed			= PLAYER_SPEED;
 	player->projectile_pool = projectile_pool;
+	player->tilemap			= map;
 
 	player->texture = IMG_LoadTexture(renderer, PLAYER_TEXTURE_PATH);
 
@@ -53,8 +57,17 @@ void player_update(Player* player, const InputState* input, float dt) {
 	if (input->move_right) {
 		move_vec.x += 1;
 	}
-	vec2_normalize_inplace(&move_vec);
-	player->position = vec2_add(player->position, vec2_scalar_mult(move_vec, dt * player->speed));
+
+	Vec2 desired_position =
+		vec2_add(player->position, vec2_scalar_mult(move_vec, dt * player->speed));
+	SDL_FRect hitbox = {.x = desired_position.x,
+						.y = desired_position.y,
+						.w = PLAYER_WIDTH,
+						.h = PLAYER_HEIGHT};
+
+	if (!collision_rect_hits_tilemap(player->tilemap, hitbox)) {
+		player->position = desired_position;
+	}
 
 	// Shoot
 	if (player->projectile_pool->can_shoot && input->left_mouse_button_down) {
