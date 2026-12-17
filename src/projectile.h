@@ -5,6 +5,25 @@
 #include "tilemap.h"
 #include "util/vec2.h"
 
+// Modifier bitmask
+typedef enum {
+	MOD_NONE	 = 0,
+	MOD_LIFESPAN = 1u << 0,
+	MOD_SPEED	 = 1u << 1,
+} ProjectileModifierFlag;
+
+typedef struct {
+	uint32_t has_flags;
+
+	float lifespan_adjustment;
+	float speed_adjustment;
+} ProjectileModifiers;
+
+typedef union {
+	float f;
+	int	  i;
+} ProjectileModifierValue;
+
 typedef struct {
 	Vec2  position;
 	Vec2  dir;
@@ -17,3 +36,8 @@ typedef struct {
 } Projectile;
 
 void projectile_update(Projectile* projectile, TileMap* map, float dt);
+void projectile_apply_modifiers(Projectile* projectile, const ProjectileModifiers* mods);
+void projectile_add_modifier(ProjectileModifiers*	 mods,
+							 ProjectileModifierFlag	 flag,
+							 ProjectileModifierValue value);
+void projectile_remove_modifier(ProjectileModifiers* mods, ProjectileModifierFlag flag);

@@ -3,17 +3,19 @@
 #include <SDL3/SDL.h>
 
 #include "input.h"
+#include "projectile.h"
 #include "projectile_pool.h"
 #include "tilemap.h"
 #include "util/vec2.h"
 
 typedef struct {
-	Vec2			position;
-	Vec2			velocity_vector;
-	float			speed;
-	SDL_Texture*	texture;
-	ProjectilePool* projectile_pool;
-	TileMap*		tilemap;
+	Vec2				position;
+	Vec2				velocity_vector;
+	float				speed;
+	SDL_Texture*		texture;
+	ProjectilePool*		projectile_pool;
+	TileMap*			tilemap;
+	ProjectileModifiers projectile_modifiers;
 } Player;
 
 void player_init(Player*		 player,

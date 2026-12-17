@@ -6,6 +6,7 @@
 #include "collision.h"
 #include "game_settings.h"
 #include "input.h"
+#include "projectile.h"
 #include "projectile_pool.h"
 #include "tilemap.h"
 #include "util/ansi_colors.h"
@@ -25,11 +26,12 @@ void player_init(Player*		 player,
 
 	s_renderer = renderer;
 
-	player->velocity_vector = vec2_zero();
-	player->position		= spawn_position;
-	player->speed			= PLAYER_SPEED;
-	player->projectile_pool = projectile_pool;
-	player->tilemap			= map;
+	player->velocity_vector		 = vec2_zero();
+	player->position			 = spawn_position;
+	player->speed				 = PLAYER_SPEED;
+	player->projectile_pool		 = projectile_pool;
+	player->tilemap				 = map;
+	player->projectile_modifiers = (ProjectileModifiers){0};
 
 	player->texture = IMG_LoadTexture(renderer, PLAYER_TEXTURE_PATH);
 
@@ -81,9 +83,16 @@ void player_update(Player* player, const InputState* input, float dt) {
 
 		float len_sq =
 			direction_vector.x * direction_vector.x + direction_vector.y * direction_vector.y;
+
+		Projectile* spawned_projectile = NULL;
 		if (len_sq > 1e-6f) {
 			vec2_normalize_inplace(&direction_vector);
-			projectile_pool_spawn(player->projectile_pool, spawn_pos, direction_vector);
+			spawned_projectile =
+				projectile_pool_spawn(player->projectile_pool, spawn_pos, direction_vector);
+		}
+
+		if (spawned_projectile) {
+			projectile_apply_modifiers(spawned_projectile, &player->projectile_modifiers);
 		}
 	}
 }

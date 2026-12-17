@@ -58,12 +58,11 @@ Projectile* projectile_pool_spawn(ProjectilePool* pool, Vec2 position, Vec2 dire
 	Projectile* p	= &pool->items[idx];
 	pool->free_head = p->next_free;
 
-	p->position	  = position;
-	p->dir		  = direction;
-	p->is_active  = true;
-	p->should_die = false;
-	p->time_alive = 0.0f;
-	p->lifespan	  = PROJECTILE_LIFESPAN;
+	*p = (Projectile){.position	 = position,
+					  .dir		 = direction,
+					  .speed	 = PROJECTILE_SPEED,
+					  .lifespan	 = PROJECTILE_LIFESPAN,
+					  .is_active = true};
 
 	return p;
 }

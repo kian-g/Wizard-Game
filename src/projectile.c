@@ -8,6 +8,7 @@
 void projectile_update(Projectile* projectile, TileMap* map, float dt) {
 	if (!projectile) {
 		LOG_ERR("projectile is NULL");
+		return;
 	}
 
 	projectile->time_alive += dt;
@@ -27,4 +28,64 @@ void projectile_update(Projectile* projectile, TileMap* map, float dt) {
 	}
 
 	projectile->position = desired_position;
+}
+
+void projectile_apply_modifiers(Projectile* projectile, const ProjectileModifiers* mods) {
+	if (!mods || mods->has_flags == MOD_NONE) {
+		return;
+	}
+
+	if (mods->has_flags & MOD_LIFESPAN) {
+		projectile->lifespan += mods->lifespan_adjustment;
+	}
+
+	if (mods->has_flags & MOD_SPEED) {
+		projectile->speed += mods->speed_adjustment;
+	}
+}
+
+void projectile_add_modifier(ProjectileModifiers*	 mods,
+							 ProjectileModifierFlag	 flag,
+							 ProjectileModifierValue val) {
+	if (!mods) {
+		return;
+	}
+
+	switch (flag) {
+		case MOD_LIFESPAN:
+			mods->lifespan_adjustment = val.f;
+			mods->has_flags |= MOD_LIFESPAN;
+			break;
+
+		case MOD_SPEED:
+			mods->speed_adjustment = val.f;
+			mods->has_flags |= MOD_SPEED;
+			break;
+
+		case MOD_NONE:
+		default:
+			break;
+	}
+}
+
+void projectile_remove_modifier(ProjectileModifiers* mods, ProjectileModifierFlag flag) {
+	if (!mods) {
+		return;
+	}
+
+	switch (flag) {
+		case MOD_LIFESPAN:
+			mods->lifespan_adjustment = 0.0f;
+			mods->has_flags &= ~MOD_LIFESPAN;
+			break;
+
+		case MOD_SPEED:
+			mods->speed_adjustment = 0.0f;
+			mods->has_flags &= ~MOD_SPEED;
+			break;
+
+		case MOD_NONE:
+		default:
+			break;
+	}
 }
