@@ -31,16 +31,16 @@ void projectile_render(SDL_Renderer* renderer, Projectile* projectile) {
 		return;
 	}
 
-	if (!projectile) {
-		LOG_ERR("*projectile is null");
+	if (!projectile || !projectile->texture) {
+		return;
 	}
 
 	SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
 
-	SDL_FRect rect = {.x = projectile->position.x,
-					  .y = projectile->position.y,
-					  .w = projectile->bounding_width,
-					  .h = projectile->bounding_height};
+	SDL_FRect rect = {projectile->position.x,
+					  projectile->position.y,
+					  projectile->texture->w,
+					  projectile->texture->h};
 
 	SDL_RenderTexture(renderer, projectile->texture, NULL, &rect);
 }

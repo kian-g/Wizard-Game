@@ -9,37 +9,26 @@
 #include "util/ansi_colors.h"
 
 void projectile_pool_initialize(SDL_Renderer* renderer, ProjectilePool* pool) {
-	pool->free_head		   = 0;
-	pool->shoot_cooldown   = PROJECTILE_POOL_SHOOT_COOLDOWN;
-	pool->current_cooldown = 0.0f;
-	pool->can_shoot		   = true;
-
+	*pool = (ProjectilePool){.free_head = -1, .shoot_cooldown = PROJECTILE_POOL_SHOOT_COOLDOWN};
 	pool->shared_texture = IMG_LoadTexture(renderer, PROJECTILE_TEXTURE_PATH);
 
 	if (!pool->shared_texture) {
 		LOG_ERR("Failed to load projectile texture");
-		pool->projectile_bounding_width	 = 0.0f;
-		pool->projectile_bounding_height = 0.0f;
 		return;
 	}
 
-	pool->projectile_bounding_width	 = pool->shared_texture->w;
-	pool->projectile_bounding_height = pool->shared_texture->h;
-
+	pool->free_head = 0;
+	pool->can_shoot = true;
 	for (int i = 0; i < PROJECTILE_POOL_MAX_PROJECTILES; i++) {
-		pool->items[i].is_active = false;
-		pool->items[i].speed	 = 80;
-		pool->items[i].next_free = (i + 1 < 100) ? (i + 1) : -1; // : INVALID_INDEX
+		pool->items[i].next_free = (i + 1 < PROJECTILE_POOL_MAX_PROJECTILES) ? i + 1 : -1;
 	}
 }
 
-void projectile_init(ProjectilePool* pool, Projectile* p) {
-	p->texture		   = pool->shared_texture;
-	p->bounding_width  = pool->projectile_bounding_width;
-	p->bounding_height = pool->projectile_bounding_height;
-}
-
 void projectile_pool_update(ProjectilePool* projectile_pool, TileMap* map, float dt) {
+	if (!projectile_pool->shared_texture) {
+		return;
+	}
+
 	if (projectile_pool->current_cooldown > 0) {
 		projectile_pool->current_cooldown -= dt;
 	}
@@ -77,8 +66,11 @@ Projectile* projectile_pool_spawn(ProjectilePool* pool, Vec2 position, Vec2 dire
 	Projectile* p	= &pool->items[idx];
 	pool->free_head = p->next_free;
 
+	SDL_Texture* texture = pool->shared_texture;
 	*p = (Projectile){.position	 = position,
+					  .collider	 = collider_rect((SDL_FRect){0, 0, texture->w, texture->h}),
 					  .dir		 = direction,
+					  .texture	 = texture,
 					  .speed	 = PROJECTILE_SPEED,
 					  .lifespan	 = PROJECTILE_LIFESPAN,
 					  .is_active = true};

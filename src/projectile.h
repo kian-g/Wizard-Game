@@ -2,6 +2,7 @@
 
 #include <stdbool.h>
 
+#include "collision.h"
 #include "tilemap.h"
 #include "util/vec2.h"
 
@@ -26,6 +27,7 @@ typedef union {
 
 typedef struct {
 	Vec2		 position;
+	Collider	 collider; // Local to position.
 	Vec2		 dir;
 	SDL_Texture* texture;
 	int			 speed;
@@ -34,13 +36,12 @@ typedef struct {
 	bool		 should_die;
 	bool		 is_active;
 	int			 next_free; // Only used when is_active is false
-	int			 bounding_width;
-	int			 bounding_height;
 } Projectile;
 
-void projectile_update(Projectile* projectile, TileMap* map, float dt);
-void projectile_apply_modifiers(Projectile* projectile, const ProjectileModifiers* mods);
-void projectile_add_modifier(ProjectileModifiers*	 mods,
-							 ProjectileModifierFlag	 flag,
-							 ProjectileModifierValue value);
-void projectile_remove_modifier(ProjectileModifiers* mods, ProjectileModifierFlag flag);
+Collider projectile_collider_at(const Projectile* projectile, Vec2 position);
+void	 projectile_update(Projectile* projectile, TileMap* map, float dt);
+void	 projectile_apply_modifiers(Projectile* projectile, const ProjectileModifiers* mods);
+void	 projectile_add_modifier(ProjectileModifiers*	 mods,
+								 ProjectileModifierFlag	 flag,
+								 ProjectileModifierValue value);
+void	 projectile_remove_modifier(ProjectileModifiers* mods, ProjectileModifierFlag flag);

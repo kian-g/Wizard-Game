@@ -6,6 +6,10 @@
 #include "util/ansi_colors.h"
 #include "util/vec2.h"
 
+Collider projectile_collider_at(const Projectile* projectile, Vec2 position) {
+	return collider_translated(projectile->collider, position);
+}
+
 void projectile_update(Projectile* projectile, TileMap* map, float dt) {
 	if (!projectile) {
 		LOG_ERR("projectile is NULL");
@@ -20,11 +24,7 @@ void projectile_update(Projectile* projectile, TileMap* map, float dt) {
 	Vec2 desired_position =
 		vec2_add(projectile->position, vec2_scalar_mult(projectile->dir, projectile->speed * dt));
 
-	SDL_FRect hitbox = {.x = desired_position.x,
-						.y = desired_position.y,
-						.w = projectile->bounding_width,
-						.h = projectile->bounding_height};
-	if (collision_rect_hits_tilemap(map, hitbox)) {
+	if (collider_hits_tilemap(projectile_collider_at(projectile, desired_position), map)) {
 		projectile->should_die = true;
 	}
 

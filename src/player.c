@@ -28,6 +28,7 @@ void player_init(Player*		 player,
 
 	player->velocity_vector		 = vec2_zero();
 	player->position			 = spawn_position;
+	player->collider			 = collider_rect((SDL_FRect){0, 0, PLAYER_WIDTH, PLAYER_HEIGHT});
 	player->speed				 = PLAYER_SPEED;
 	player->projectile_pool		 = projectile_pool;
 	player->tilemap				 = map;
@@ -38,6 +39,10 @@ void player_init(Player*		 player,
 	if (!player->texture) {
 		LOG_ERR("Player texture is NULL");
 	}
+}
+
+Collider player_collider_at(const Player* player, Vec2 position) {
+	return collider_translated(player->collider, position);
 }
 
 void player_update(Player* player, const InputState* input, float dt) {
@@ -63,34 +68,27 @@ void player_update(Player* player, const InputState* input, float dt) {
 
 	Vec2 desired_position =
 		vec2_add(player->position, vec2_scalar_mult(move_vec, dt * player->speed));
-	SDL_FRect hitbox = {
-		.x = desired_position.x, .y = desired_position.y, .w = PLAYER_WIDTH, .h = PLAYER_HEIGHT};
-
-	if (!collision_rect_hits_tilemap(player->tilemap, hitbox)) {
+	if (!collider_hits_tilemap(player_collider_at(player, desired_position), player->tilemap)) {
 		player->position = desired_position;
 	}
 
 	// Shoot
-	if (player->projectile_pool->can_shoot && input->left_mouse_button_down) {
-		float half_w = player->projectile_pool->projectile_bounding_height / 2.0f;
-		float half_h = player->projectile_pool->projectile_bounding_height / 2.0f;
-
-		Vec2 spawn_pos = {player->position.x + (PLAYER_WIDTH / 2.0f) - half_w,
-						  player->position.y + (PLAYER_HEIGHT / 2.0f) - half_h};
-
-		Vec2 target_pos = {input->virtual_mouse_x - half_w, input->virtual_mouse_y - half_h};
-
-		Vec2 direction_vector = {target_pos.x - spawn_pos.x, target_pos.y - spawn_pos.y};
+	ProjectilePool* pool = player->projectile_pool;
+	if (pool->can_shoot && input->left_mouse_button_down) {
+		const SDL_Texture* texture	 = pool->shared_texture;
+		Vec2			   center	 = {player->position.x + PLAYER_WIDTH / 2.0f,
+										player->position.y + PLAYER_HEIGHT / 2.0f};
+		Vec2			   spawn_pos = {center.x - texture->w / 2.0f, center.y - texture->h / 2.0f};
+		Vec2			   direction_vector = {input->virtual_mouse_x - center.x,
+											   input->virtual_mouse_y - center.y};
 
 		float len_sq =
 			direction_vector.x * direction_vector.x + direction_vector.y * direction_vector.y;
 		if (len_sq > 1e-6f) {
 			vec2_normalize_inplace(&direction_vector);
-			Projectile* spawned =
-				projectile_pool_spawn(player->projectile_pool, spawn_pos, direction_vector);
+			Projectile* spawned = projectile_pool_spawn(pool, spawn_pos, direction_vector);
 
 			if (spawned) {
-				projectile_init(player->projectile_pool, spawned);
 				projectile_apply_modifiers(spawned, &player->projectile_modifiers);
 			}
 		}
