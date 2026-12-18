@@ -18,7 +18,7 @@ void enemy_render(Enemy* enemy, SDL_Renderer* renderer) {
 	}
 
 	if (!enemy) {
-		LOG_ERR("*player is null");
+		LOG_ERR("*enemy is null");
 		return;
 	}
 
@@ -40,5 +40,5 @@ void enemy_update(Enemy* enemy) {
 }
 
 void destroy_enemy(Enemy* enemy) {
-	// RESTROY
+	SDL_zero(*enemy);
 }

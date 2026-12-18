@@ -12,6 +12,7 @@ typedef struct {
 	SDL_Texture* texture;
 	float		 max_health;
 	float		 current_health;
+	bool		 is_active;
 } Enemy;
 
 void	 enemy_init(Enemy* enemy, Vec2 position, SDL_Renderer* renderer);
