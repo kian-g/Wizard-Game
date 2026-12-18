@@ -3,6 +3,8 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "src/collision.h"
+#include "src/enemy.h"
 #include "src/game_settings.h"
 #include "src/input.h"
 #include "src/player.h"
@@ -51,6 +53,9 @@ int main() {
 	Player player;
 	player_init(&player, &projectile_pool, (Vec2){100.0f, 100.0f}, renderer, tilemap);
 
+	Enemy test_enemy;
+	enemy_init(&test_enemy, (Vec2){40, 40}, renderer);
+
 	bool	   running	  = true;
 	Uint64	   last_ticks = SDL_GetTicksNS();
 	InputState input	  = {0};
@@ -65,13 +70,36 @@ int main() {
 		last_ticks = now;
 
 		player_update(&player, &input, dt);
+		enemy_update(&test_enemy);
 		projectile_pool_update(&projectile_pool, tilemap, dt);
+
+		if (test_enemy.current_health > 0.0f) {
+			Collider enemy_box = enemy_collider_at(&test_enemy, test_enemy.position);
+
+			for (size_t i = 0; i < PROJECTILE_POOL_MAX_PROJECTILES; i++) {
+				Projectile* p = &projectile_pool.items[i];
+				if (!p->is_active) {
+					continue;
+				}
+
+				Collider bullet_box = projectile_collider_at(p, p->position);
+				if (collider_intersects(bullet_box, enemy_box)) {
+					test_enemy.current_health -= 1.0f;
+					projectile_pool_despawn(&projectile_pool, p);
+
+					if (test_enemy.current_health <= 0.0f) {
+						break;
+					}
+				}
+			}
+		}
 
 		// DRAW
 		SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
 		SDL_RenderClear(renderer);
 
 		tilemap_render_layer(renderer, tilemap, tilemap->ground_layer);
+		enemy_render(&test_enemy, renderer);
 		player_render(renderer, &player);
 		tilemap_render_layer(renderer, tilemap, tilemap->wall_layer);
 
