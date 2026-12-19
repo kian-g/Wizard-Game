@@ -26,6 +26,9 @@ static const float PROJECTILE_POOL_SHOOT_COOLDOWN = 0.32f;
 static const float PROJECTILE_SPEED				  = 95.0f;
 static const float PROJECTILE_LIFESPAN			  = 5.0f;
 
+// Projectile Modifiers
+static const float MOD_HOMING_STRENGTH = 1.0f;
+
 // Tilemap
 static const char* TILESET_TEXTURE_PATH = "./assets/tileset.png";
 static const int   TILE_WIDTH			= 16;

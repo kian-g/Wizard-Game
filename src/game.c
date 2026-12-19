@@ -34,7 +34,7 @@ bool game_init(Game* game, SDL_Renderer* renderer) {
 void game_update(Game* game, const InputState* input, float dt) {
 	player_update(&game->player, input, dt);
 	enemy_pool_update(&game->enemy_pool, dt);
-	projectile_pool_update(&game->projectile_pool, game->tilemap, dt);
+	projectile_pool_update(&game->projectile_pool, &game->enemy_pool, game->tilemap, dt);
 	combat_update(&game->projectile_pool, &game->enemy_pool);
 }
 

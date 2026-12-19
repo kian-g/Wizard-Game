@@ -1,6 +1,8 @@
 #include "player.h"
 
 #include <SDL3_image/SDL_image.h>
+#include <_string.h>
+#include <stdbool.h>
 #include <stdlib.h>
 
 #include "collision.h"
@@ -12,8 +14,6 @@
 #include "util/ansi_colors.h"
 #include "util/vec2.h"
 
-static SDL_Renderer* s_renderer;
-
 void player_init(Player*		 player,
 				 ProjectilePool* projectile_pool,
 				 Vec2			 spawn_position,
@@ -24,15 +24,16 @@ void player_init(Player*		 player,
 		return;
 	}
 
-	s_renderer = renderer;
-
 	player->velocity_vector		 = vec2_zero();
 	player->position			 = spawn_position;
 	player->collider			 = collider_rect((SDL_FRect){0, 0, PLAYER_WIDTH, PLAYER_HEIGHT});
 	player->speed				 = PLAYER_SPEED;
 	player->projectile_pool		 = projectile_pool;
 	player->tilemap				 = map;
-	player->projectile_modifiers = (ProjectileModifiers){0};
+	player->projectile_modifiers = (ProjectileModifiers){};
+
+	projectile_add_modifier(
+		&player->projectile_modifiers, MOD_HOMING, (ProjectileModifierValue){.b = true});
 
 	player->texture = IMG_LoadTexture(renderer, PLAYER_TEXTURE_PATH);
 

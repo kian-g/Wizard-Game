@@ -3,6 +3,7 @@
 #include <SDL3_image/SDL_image.h>
 #include <stddef.h>
 
+#include "enemy_pool.h"
 #include "game_settings.h"
 #include "projectile.h"
 #include "tilemap.h"
@@ -24,7 +25,10 @@ void projectile_pool_initialize(SDL_Renderer* renderer, ProjectilePool* pool) {
 	}
 }
 
-void projectile_pool_update(ProjectilePool* projectile_pool, TileMap* map, float dt) {
+void projectile_pool_update(ProjectilePool* projectile_pool,
+							EnemyPool*		enemy_pool,
+							TileMap*		map,
+							float			dt) {
 	if (!projectile_pool->shared_texture) {
 		return;
 	}
@@ -45,7 +49,7 @@ void projectile_pool_update(ProjectilePool* projectile_pool, TileMap* map, float
 			continue;
 		}
 
-		projectile_update(p, map, dt);
+		projectile_update(p, map, enemy_pool, dt);
 
 		if (p->should_die) {
 			projectile_pool_despawn(projectile_pool, p);

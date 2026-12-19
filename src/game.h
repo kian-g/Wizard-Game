@@ -11,9 +11,9 @@
 
 typedef struct {
 	ProjectilePool projectile_pool;
+	EnemyPool	   enemy_pool;
 	TileMap*	   tilemap;
 	Player		   player;
-	EnemyPool	   enemy_pool;
 } Game;
 
 bool game_init(Game* game, SDL_Renderer* renderer);
